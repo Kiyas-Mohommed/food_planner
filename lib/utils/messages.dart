@@ -14,4 +14,6 @@ class Messages {
   static const drinksUnavailable = 'Drink results are unavailable right now.';
   static const mealsUnavailable = 'Meal results are unavailable right now.';
   static const typeMore = 'Type at least 3 letters to search.';
+  static const cantOpenYoutube = "Couldn't open YouTube.";
+  static const cantOpenLink = "Couldn't open the link.";
 }

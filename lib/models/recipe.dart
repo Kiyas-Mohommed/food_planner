@@ -34,6 +34,17 @@ class Recipe {
   // Meal and drink IDs can overlap, so the type is part of the key.
   String get key => '${type.name}_$apiId';
 
+  // Splits the instructions into steps (one per line).
+  List<String> get steps {
+    final stepLabel = RegExp(r'^(step\s*)?\d+[.):]?$', caseSensitive: false);
+    final numberPrefix = RegExp(r'^(step\s*)?\d+[.):]\s+', caseSensitive: false);
+    return instructions
+        .split(RegExp(r'[\r\n]+'))
+        .map((line) => line.trim().replaceFirst(numberPrefix, ''))
+        .where((line) => line.isNotEmpty && !stepLabel.hasMatch(line))
+        .toList();
+  }
+
   factory Recipe.fromMealJson(Map<String, dynamic> json) {
     return Recipe(
       type: RecipeType.meal,
