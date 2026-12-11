@@ -5,6 +5,7 @@ import '../utils/messages.dart';
 import '../viewmodels/auth_viewmodel.dart';
 import '../viewmodels/search_viewmodel.dart';
 import '../widgets/recipe_card.dart';
+import 'recipe_details_view.dart';
 
 class SearchView extends StatefulWidget {
   const SearchView({super.key});
@@ -48,11 +49,14 @@ class _SearchViewState extends State<SearchView> {
       itemCount: vm.results.length,
       separatorBuilder: (context, index) => const SizedBox(height: 12),
       itemBuilder: (context, index) {
+        final recipe = vm.results[index];
         return RecipeCard(
-          recipe: vm.results[index],
-          onTap: () {
-            // Recipe details screen is added in the next step.
-          },
+          recipe: recipe,
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute(
+              builder: (_) => RecipeDetailsView(recipe: recipe),
+            ),
+          ),
         );
       },
     );
