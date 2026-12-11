@@ -16,4 +16,7 @@ class Messages {
   static const typeMore = 'Type at least 3 letters to search.';
   static const cantOpenYoutube = "Couldn't open YouTube.";
   static const cantOpenLink = "Couldn't open the link.";
+  static const firestoreError = "Couldn't save. Please try again.";
+  static const recipeSaved = 'Recipe saved';
+  static const recipeRemoved = 'Recipe removed';
 }

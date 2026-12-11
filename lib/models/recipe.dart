@@ -45,6 +45,45 @@ class Recipe {
         .toList();
   }
 
+  Map<String, dynamic> toMap() {
+    return {
+      'type': type.name,
+      'apiId': apiId,
+      'name': name,
+      'imageUrl': imageUrl,
+      'category': category,
+      'areaOrAlcoholic': areaOrAlcoholic,
+      'instructions': instructions,
+      'videoUrl': videoUrl,
+      'sourceUrl': sourceUrl,
+      'ingredients': ingredients
+          .map((item) => {'name': item.name, 'measure': item.measure})
+          .toList(),
+    };
+  }
+
+  factory Recipe.fromMap(Map<String, dynamic> map) {
+    final rawIngredients = (map['ingredients'] as List?) ?? [];
+    return Recipe(
+      type: map['type'] == 'drink' ? RecipeType.drink : RecipeType.meal,
+      apiId: _text(map['apiId']),
+      name: _text(map['name']),
+      imageUrl: _text(map['imageUrl']),
+      category: _text(map['category']),
+      areaOrAlcoholic: _text(map['areaOrAlcoholic']),
+      instructions: _text(map['instructions']),
+      videoUrl: _text(map['videoUrl']),
+      sourceUrl: _text(map['sourceUrl']),
+      ingredients: rawIngredients.map((item) {
+        final entry = Map<String, dynamic>.from(item as Map);
+        return Ingredient(
+          name: _text(entry['name']),
+          measure: _text(entry['measure']),
+        );
+      }).toList(),
+    );
+  }
+
   factory Recipe.fromMealJson(Map<String, dynamic> json) {
     return Recipe(
       type: RecipeType.meal,
