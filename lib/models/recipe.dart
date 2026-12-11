@@ -1,0 +1,80 @@
+enum RecipeType { meal, drink }
+
+class Ingredient {
+  final String name;
+  final String measure;
+  const Ingredient({required this.name, required this.measure});
+}
+
+class Recipe {
+  final RecipeType type;
+  final String apiId;
+  final String name;
+  final String imageUrl;
+  final String category;
+  final String areaOrAlcoholic; // meal: area, drink: alcoholic status
+  final String instructions;
+  final String videoUrl;
+  final String sourceUrl;
+  final List<Ingredient> ingredients;
+
+  const Recipe({
+    required this.type,
+    required this.apiId,
+    required this.name,
+    required this.imageUrl,
+    required this.category,
+    required this.areaOrAlcoholic,
+    required this.instructions,
+    required this.videoUrl,
+    required this.sourceUrl,
+    required this.ingredients,
+  });
+
+  // Meal and drink IDs can overlap, so the type is part of the key.
+  String get key => '${type.name}_$apiId';
+
+  factory Recipe.fromMealJson(Map<String, dynamic> json) {
+    return Recipe(
+      type: RecipeType.meal,
+      apiId: _text(json['idMeal']),
+      name: _text(json['strMeal']),
+      imageUrl: _text(json['strMealThumb']),
+      category: _text(json['strCategory']),
+      areaOrAlcoholic: _text(json['strArea']),
+      instructions: _text(json['strInstructions']),
+      videoUrl: _text(json['strYoutube']),
+      sourceUrl: _text(json['strSource']),
+      ingredients: _ingredients(json, 20),
+    );
+  }
+
+  factory Recipe.fromDrinkJson(Map<String, dynamic> json) {
+    return Recipe(
+      type: RecipeType.drink,
+      apiId: _text(json['idDrink']),
+      name: _text(json['strDrink']),
+      imageUrl: _text(json['strDrinkThumb']),
+      category: _text(json['strCategory']),
+      areaOrAlcoholic: _text(json['strAlcoholic']),
+      instructions: _text(json['strInstructions']),
+      videoUrl: _text(json['strVideo']),
+      sourceUrl: '', // The drinks API has no source link.
+      ingredients: _ingredients(json, 15),
+    );
+  }
+}
+
+// Turns null into an empty string and trims spaces.
+String _text(dynamic value) => (value ?? '').toString().trim();
+
+// The APIs send ingredients as strIngredient1..N and strMeasure1..N.
+List<Ingredient> _ingredients(Map<String, dynamic> json, int max) {
+  final list = <Ingredient>[];
+  for (var i = 1; i <= max; i++) {
+    final name = _text(json['strIngredient$i']);
+    if (name.isEmpty) continue;
+    list.add(Ingredient(name: name, measure: _text(json['strMeasure$i'])));
+  }
+  return list;
+}

@@ -5,4 +5,13 @@ class Messages {
   static const noInternet =
       'No internet connection. Check your connection and try again.';
   static const generic = 'Something went wrong. Please try again.';
+  static const timeout = 'The request took too long. Please try again.';
+  static const serverError =
+      'The recipe service is having problems. Try again later.';
+  static const tooManyRequests = 'Too many requests. Please wait a moment.';
+  static const unreadable = "We couldn't read the recipe data.";
+  static const noResults = 'No recipes found.';
+  static const drinksUnavailable = 'Drink results are unavailable right now.';
+  static const mealsUnavailable = 'Meal results are unavailable right now.';
+  static const typeMore = 'Type at least 3 letters to search.';
 }
