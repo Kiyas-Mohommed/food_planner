@@ -5,6 +5,9 @@ import 'package:provider/provider.dart';
 import 'firebase_options.dart';
 import 'services/auth_service.dart';
 import 'viewmodels/auth_viewmodel.dart';
+import 'viewmodels/search_viewmodel.dart';
+import 'services/cocktail_api_service.dart';
+import 'services/meal_api_service.dart';
 import 'views/auth_gate.dart';
 
 Future<void> main() async {
@@ -16,6 +19,11 @@ Future<void> main() async {
     MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (_) => AuthViewModel(AuthService())),
+        ChangeNotifierProvider(
+          create: (_) =>
+          SearchViewModel(MealApiService(), CocktailApiService())
+            ..loadDefault(),
+        ),
       ],
       child: const FoodPlannerApp(),
     ),
