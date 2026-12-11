@@ -5,6 +5,7 @@ import '../models/recipe.dart';
 import '../services/link_service.dart';
 import '../utils/messages.dart';
 import '../viewmodels/recipe_viewmodel.dart';
+import '../repositories/saved_recipes_repository.dart';
 
 class RecipeDetailsView extends StatelessWidget {
   final Recipe recipe;
@@ -13,7 +14,8 @@ class RecipeDetailsView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ChangeNotifierProvider(
-      create: (_) => RecipeViewModel(recipe, LinkService()),
+      create: (_) =>
+          RecipeViewModel(recipe, LinkService(), SavedRecipesRepository()),
       child: const _DetailsPage(),
     );
   }
@@ -30,13 +32,6 @@ class _DetailsPage extends StatelessWidget {
     final opened = await context.read<RecipeViewModel>().watchVideo();
     if (!opened && context.mounted) {
       _showMessage(context, Messages.cantOpenYoutube);
-    }
-  }
-
-  Future<void> _openLink(BuildContext context, String url) async {
-    final opened = await context.read<RecipeViewModel>().openLink(url);
-    if (!opened && context.mounted) {
-      _showMessage(context, Messages.cantOpenLink);
     }
   }
 
@@ -66,7 +61,11 @@ class _DetailsPage extends StatelessWidget {
     const heading = TextStyle(fontSize: 22, fontWeight: FontWeight.bold);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Recipe'), centerTitle: true),
+      appBar: AppBar(
+        title: const Text('Recipe'),
+        centerTitle: true,
+        actions: const [_BookmarkButton()],
+      ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
         children: [
@@ -109,23 +108,6 @@ class _DetailsPage extends StatelessWidget {
               _StepRow(number: i + 1, text: steps[i]),
           ],
           const SizedBox(height: 16),
-          Wrap(
-            alignment: WrapAlignment.center,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            children: [
-              const Text('Recipe data from'),
-              TextButton(
-                onPressed: () => _openLink(context, 'https://www.themealdb.com'),
-                child: const Text('TheMealDB'),
-              ),
-              const Text('and'),
-              TextButton(
-                onPressed: () =>
-                    _openLink(context, 'https://www.thecocktaildb.com'),
-                child: const Text('TheCocktailDB'),
-              ),
-            ],
-          ),
         ],
       ),
       bottomNavigationBar: SafeArea(
@@ -208,6 +190,40 @@ class _StepRow extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+class _BookmarkButton extends StatelessWidget {
+  const _BookmarkButton();
+
+  @override
+  Widget build(BuildContext context) {
+    final vm = context.watch<RecipeViewModel>();
+
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (vm.hasPendingWrites)
+          const Tooltip(
+            message: 'Waiting to sync',
+            child: Icon(Icons.sync, size: 20),
+          ),
+        IconButton(
+          tooltip: vm.isSaved ? 'Remove from saved' : 'Save recipe',
+          icon: Icon(vm.isSaved ? Icons.bookmark : Icons.bookmark_border),
+          onPressed: () {
+            final messenger = ScaffoldMessenger.of(context);
+            final wasSaved = vm.isSaved;
+            vm.toggleSaved((message) {
+              messenger.showSnackBar(SnackBar(content: Text(message)));
+            });
+            messenger.showSnackBar(SnackBar(
+              content: Text(wasSaved ? Messages.recipeRemoved : Messages.recipeSaved),
+            ));
+          },
+        ),
+      ],
     );
   }
 }
