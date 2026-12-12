@@ -26,4 +26,18 @@ class Validators {
     if (value == null || value.isEmpty) return 'Password is required.';
     return null;
   }
+
+  static String? listName(String? value) {
+    final text = value?.trim() ?? '';
+    if (text.isEmpty) return 'List name is required.';
+    if (text.length > 40) return 'Use 40 characters or fewer.';
+    return null;
+  }
+
+  static String? listDescription(String? value) {
+    if ((value?.trim().length ?? 0) > 100) {
+      return 'Use 100 characters or fewer.';
+    }
+    return null;
+  }
 }

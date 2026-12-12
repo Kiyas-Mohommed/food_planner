@@ -21,4 +21,10 @@ class Messages {
   static const savedLoadError = "Couldn't load saved recipes.";
   static const noSavedRecipes =
       'No saved recipes yet. Tap the bookmark on a recipe to save it.';
+  static const listCreated = 'List created';
+  static const listUpdated = 'List updated';
+  static const listDeleted = 'List deleted';
+  static const noShoppingLists =
+      'No shopping lists yet. Tap Create List to start one.';
+  static const shoppingLoadError = "Couldn't load shopping lists.";
 }
