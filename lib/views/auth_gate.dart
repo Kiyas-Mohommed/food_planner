@@ -4,7 +4,7 @@ import 'package:provider/provider.dart';
 
 import '../viewmodels/auth_viewmodel.dart';
 import 'login_view.dart';
-import 'search_view.dart';
+import 'main_shell.dart';
 
 class AuthGate extends StatelessWidget {
   const AuthGate({super.key});
@@ -21,7 +21,7 @@ class AuthGate extends StatelessWidget {
             body: Center(child: CircularProgressIndicator()),
           );
         }
-        return snapshot.hasData ? const SearchView() : const LoginView();
+        return snapshot.hasData ? const MainShell() : const LoginView();
       },
     );
   }
