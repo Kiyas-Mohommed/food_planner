@@ -6,6 +6,7 @@ import '../utils/messages.dart';
 import '../viewmodels/shopping_viewmodel.dart';
 import '../widgets/popups.dart';
 import '../widgets/shopping_list_card.dart';
+import 'items_view.dart';
 
 class ShoppingView extends StatelessWidget {
   const ShoppingView({super.key});
@@ -73,9 +74,11 @@ class ShoppingView extends StatelessWidget {
         return ShoppingListCard(
           list: list,
           counts: vm.countsFor(list.id),
-          onTap: () {
-            // The items screen is added in the next step.
-          },
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute(
+              builder: (_) => ItemsView(listId: list.id, listName: list.name),
+            ),
+          ),
           onEdit: () => _edit(context, list),
           onDelete: () => _delete(context, list),
         );
