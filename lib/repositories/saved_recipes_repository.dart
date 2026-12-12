@@ -30,6 +30,15 @@ class SavedRecipesRepository {
     ));
   }
 
+  // All saved recipes, newest first. Works offline from the local copy.
+  Stream<List<Recipe>> watchAll() {
+    return _collection
+        .orderBy('savedAt', descending: true)
+        .snapshots(includeMetadataChanges: true)
+        .map((snapshot) =>
+        snapshot.docs.map((doc) => Recipe.fromMap(doc.data())).toList());
+  }
+
   // Do not await these in the UI: offline they finish only after syncing.
   Future<void> save(Recipe recipe) {
     return _collection.doc(recipe.key).set({

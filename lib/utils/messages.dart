@@ -18,4 +18,7 @@ class Messages {
   static const firestoreError = "Couldn't save. Please try again.";
   static const recipeSaved = 'Recipe saved';
   static const recipeRemoved = 'Recipe removed';
+  static const savedLoadError = "Couldn't load saved recipes.";
+  static const noSavedRecipes =
+      'No saved recipes yet. Tap the bookmark on a recipe to save it.';
 }
