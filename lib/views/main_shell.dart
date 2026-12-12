@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../repositories/saved_recipes_repository.dart';
+import '../repositories/shopping_repository.dart';
 import '../viewmodels/saved_viewmodel.dart';
+import '../viewmodels/shopping_viewmodel.dart';
 import 'saved_view.dart';
 import 'search_view.dart';
 import 'shopping_view.dart';
@@ -20,8 +22,15 @@ class _MainShellState extends State<MainShell> {
   @override
   Widget build(BuildContext context) {
     // Created here so it is removed when the user logs out.
-    return ChangeNotifierProvider(
-      create: (_) => SavedViewModel(SavedRecipesRepository()),
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider(
+          create: (_) => SavedViewModel(SavedRecipesRepository()),
+        ),
+        ChangeNotifierProvider(
+          create: (_) => ShoppingViewModel(ShoppingRepository()),
+        ),
+      ],
       child: Scaffold(
         body: IndexedStack(
           index: _index,
