@@ -6,6 +6,8 @@ import '../services/link_service.dart';
 import '../utils/messages.dart';
 import '../viewmodels/recipe_viewmodel.dart';
 import '../repositories/saved_recipes_repository.dart';
+import '../repositories/shopping_repository.dart';
+import 'items_view.dart';
 
 class RecipeDetailsView extends StatelessWidget {
   final Recipe recipe;
@@ -14,8 +16,12 @@ class RecipeDetailsView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ChangeNotifierProvider(
-      create: (_) =>
-          RecipeViewModel(recipe, LinkService(), SavedRecipesRepository()),
+      create: (_) => RecipeViewModel(
+        recipe,
+        LinkService(),
+        SavedRecipesRepository(),
+        ShoppingRepository(),
+      ),
       child: const _DetailsPage(),
     );
   }
@@ -33,6 +39,37 @@ class _DetailsPage extends StatelessWidget {
     if (!opened && context.mounted) {
       _showMessage(context, Messages.cantOpenYoutube);
     }
+  }
+
+  Future<void> _addToShopping(BuildContext context) async {
+    final vm = context.read<RecipeViewModel>();
+    final messenger = ScaffoldMessenger.of(context);
+    final navigator = Navigator.of(context);
+
+    final result = await vm.addToShopping(
+          (message) => messenger.showSnackBar(SnackBar(content: Text(message))),
+    );
+
+    messenger.showSnackBar(
+      SnackBar(
+        content: Text(
+          result.alreadyExisted
+              ? Messages.alreadyInShopping
+              : Messages.addedToShopping,
+        ),
+        action: SnackBarAction(
+          label: 'View',
+          onPressed: () => navigator.push(
+            MaterialPageRoute(
+              builder: (_) => ItemsView(
+                listId: result.listId,
+                listName: result.listName,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
   }
 
   Widget _heroImage(Recipe recipe) {
@@ -96,7 +133,19 @@ class _DetailsPage extends StatelessWidget {
           ),
           if (recipe.ingredients.isNotEmpty) ...[
             const SizedBox(height: 24),
-            const Text('Ingredients', style: heading),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                const Text('Ingredients', style: heading),
+                TextButton(
+                  onPressed: () => _addToShopping(context),
+                  child: const Text(
+                    '+ Add to Shopping',
+                    style: TextStyle(fontWeight: FontWeight.bold),
+                  ),
+                ),
+              ],
+            ),
             const SizedBox(height: 8),
             for (final item in recipe.ingredients) _IngredientRow(item: item),
           ],
