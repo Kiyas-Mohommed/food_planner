@@ -40,4 +40,27 @@ class Validators {
     }
     return null;
   }
+
+  static String? itemName(String? value) {
+    final text = value?.trim() ?? '';
+    if (text.isEmpty) return 'Item name is required.';
+    if (text.length > 40) return 'Use 40 characters or fewer.';
+    return null;
+  }
+
+  static String? itemUnit(String? value) {
+    final text = value?.trim() ?? '';
+    if (text.isEmpty) return 'Unit is required.';
+    if (text.length > 20) return 'Use 20 characters or fewer.';
+    return null;
+  }
+
+  static String? itemAmount(String? value) {
+    final text = value?.trim() ?? '';
+    if (text.isEmpty) return 'Amount is required.';
+    final number = double.tryParse(text);
+    if (number == null || !number.isFinite) return 'Enter a valid number.';
+    if (number <= 0) return 'Amount must be above 0.';
+    return null;
+  }
 }

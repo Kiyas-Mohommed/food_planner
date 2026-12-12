@@ -27,4 +27,11 @@ class Messages {
   static const noShoppingLists =
       'No shopping lists yet. Tap Create List to start one.';
   static const shoppingLoadError = "Couldn't load shopping lists.";
+  static const itemAdded = 'Item added';
+  static const itemUpdated = 'Item updated';
+  static const itemDeleted = 'Item deleted';
+  static const noItems = 'No items yet. Add your first item above.';
+  static const itemsLoadError = "Couldn't load items.";
+  static const addedToShopping = 'Added to Shopping';
+  static const alreadyInShopping = 'Already in Shopping';
 }
